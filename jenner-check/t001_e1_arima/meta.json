@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_e1_arima",
+  "source_file": "exercises.sas",
+  "notes": "E1 ARIMA workflow (ADF, candidate MA/ARMA fits, 12-month forecast, fit plot) on a simulated monthly series standing in for TS.E1",
+  "source_blob_sha": "ae98f636830eb917bd8a27b972b753ee08160eda",
+  "source_commit": "51c36acfb73f3d642d56ef47d2bc0e29ed729cd5"
+}

@@ -1,0 +1,20 @@
+                                                   The Jenner System             11:56 Saturday, December 19, 2026     1
+
+                                                  The ARIMA Procedure
+
+
+                                              Name of Variable = Biscuits   
+
+                                            Mean of Working Series  592.8111
+                                            Standard Deviation      58.34074
+                                            Number of Observations        90
+
+                                      Autocorrelation Check for White Noise                               
+
+                                                 --------------------Autocorrelations--------------------
+              To      Chi-                Pr >                                                            
+             Lag    Square        DF     ChiSq                                                            
+               6    227.05         6    <.0001     0.719     0.685     0.632     0.596     0.583     0.548
+              12    355.71        12    <.0001     0.486     0.463     0.464     0.453     0.452     0.421
+              18    425.18        18    <.0001     0.404     0.378     0.345     0.272     0.250     0.261
+

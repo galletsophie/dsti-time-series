@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_e4_esm_weekly",
+  "source_file": "exercises.sas",
+  "notes": "E4 weekly Biscuits flow (white-noise check, ESM SIMPLE/DAMPTREND/DOUBLE/LINEAR) on a simulated weekly series standing in for TS.E4",
+  "source_blob_sha": "ae98f636830eb917bd8a27b972b753ee08160eda",
+  "source_commit": "51c36acfb73f3d642d56ef47d2bc0e29ed729cd5"
+}
