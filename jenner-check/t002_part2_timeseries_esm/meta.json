@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_part2_timeseries_esm",
+  "source_file": "case_study.sas",
+  "notes": "case_study FR001 flow (PROC TIMESERIES diagnostics + ESM ADDWINTERS/WINTERS) on a simulated monthly PART2 table standing in for cleaned_part2.csv",
+  "source_blob_sha": "73ab41a7d63b0042da5bc47b752208833d187004",
+  "source_commit": "51c36acfb73f3d642d56ef47d2bc0e29ed729cd5"
+}

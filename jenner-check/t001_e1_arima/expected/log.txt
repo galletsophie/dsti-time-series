@@ -1,0 +1,71 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data E1;
+5            format date monyy7.;
+6            retain y 0 e1 0 e2 0;
+7            do i=1 to 60;
+8              date=intnx('month','01jan2015'd,i-1);
+9              e=rannor(2024);
+10             y=10+e+0.6*e1+0.3*e2;
+11             e2=e1; e1=e;
+12             output;
+13           end;
+14           keep date y;
+15         run;
+
+NOTE: The data set WORK.E1 has 60 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16         proc arima data=E1;
+17         identify var=y stationarity=(adf=(0 1 2));
+18         run;
+19         proc arima data=E1;
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20         identify var=y minic scan esacf;
+21         run;
+22         proc arima data=E1;
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+23         identify var=y;
+24         estimate q=2 method=ml;
+25         estimate q=3 method=ml;
+26         estimate p=1 q=1 method=ml;
+27         run;
+28         proc arima data=E1;
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29         identify var=y;
+30         estimate q=2 method=ml;
+31         forecast id=date lead=12 interval=month out=forecast_e1;
+32         run;
+33         proc sgplot data=forecast_e1;
+NOTE: The data set WORK.FORECAST_E1 has 72 observations and 7 variables.
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34         series x=date y=y;
+35         series x=date y=forecast /y2axis;
+36         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.17 seconds
+      cpu time            0.15 seconds
+      
+

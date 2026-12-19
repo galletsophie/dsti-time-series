@@ -1,0 +1,77 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data E4;
+5            format date date9.;
+6            do i=1 to 90;
+7              date=intnx('week','04jan2015'd,i-1);
+8              Biscuits=round(500+2*i+30*rannor(7));
+9              output;
+10           end;
+11           keep date Biscuits;
+12         run;
+
+NOTE: The data set WORK.E4 has 90 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+13         proc sgplot data=E4;
+14         series x=date y=Biscuits;
+15         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.12 seconds
+      
+
+16         proc arima data=e4;
+17         identify var=biscuits;
+18         run;
+19         proc esm data=E4 outstat=e4sim lead=12 plot=forecasts;
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20         id date interval=week;
+21         forecast Biscuits / model=SIMPLE;
+22         run;
+NOTE: The data set WORK.DATA1 has 102 observations and 2 variables.
+NOTE: PROCEDURE ESM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23         proc esm data=E4 out=e4_out outstat=e4dam lead=12 plot=forecasts;
+24         id date interval=week;
+25         forecast Biscuits / model=DAMPTREND;
+26         run;
+NOTE: The data set WORK.E4_OUT has 102 observations and 2 variables.
+NOTE: PROCEDURE ESM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27         proc esm data=E4 outstat=e4dou lead=12 plot=forecasts;
+28         id date interval=week;
+29         forecast Biscuits / model=DOUBLE;
+30         run;
+NOTE: The data set WORK.DATA2 has 102 observations and 2 variables.
+NOTE: PROCEDURE ESM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31         proc esm data=E4 outstat=e4lin lead=12 plot=forecasts ;
+32         id date interval=week;
+33         forecast Biscuits / model=LINEAR;
+34         run;
+NOTE: The data set WORK.DATA3 has 102 observations and 2 variables.
+NOTE: PROCEDURE ESM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
